@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Link } from "react-router";
 import { PublicLayout } from "./components";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -22,7 +22,7 @@ function NotFound() {
     <div className="not-found">
       <span>404</span>
       <h1>الصفحة غير موجودة</h1>
-      <a href="/">العودة إلى الرئيسية</a>
+      <Link to="/">العودة إلى الرئيسية</Link>
     </div>
   );
 }
@@ -56,4 +56,4 @@ export const router = createBrowserRouter([
     ],
   },
   { path: "*", Component: NotFound },
-]);
+], { basename: import.meta.env.BASE_URL });
